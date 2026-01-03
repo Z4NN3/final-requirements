@@ -1,0 +1,113 @@
+<ion-header [translucent]="true">
+  <ion-toolbar color="tertiary">
+    <ion-title>
+      <b>Calls</b>
+    </ion-title>
+    <ion-buttons slot="end">
+      <ion-button>
+        <ion-icon slot="icon-only" name="add" style="font-size: 24px;"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+
+  <ion-toolbar color="tertiary" class="search-toolbar">
+    <ion-searchbar 
+      placeholder="Search calls and contacts"
+      (ionInput)="filterContacts($event)" 
+      [value]="searchTerm"
+      class="custom-searchbar"
+      style="color: var(--menu-icon-color);"
+    ></ion-searchbar>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  
+  @if (searchTerm.length > 0) {
+    <ion-list lines="none" class="search-results-list">
+      @for (contact of filteredContacts; track contact.name) {
+        <ion-item detail="false"> 
+          <ion-avatar slot="start">
+            <img alt="{{ contact.name }}" src="https://ionicframework.com/docs/img/demos/avatar.svg" />
+          </ion-avatar>
+          <ion-label>
+            <h3><b>{{ contact.name }}</b></h3>
+            <p class="ion-text-wrap">Contact</p>
+          </ion-label>
+          <ion-icon slot="end" name="call" color="tertiary"></ion-icon>
+        </ion-item>
+      } @empty {
+        <div class="ion-text-center" style="padding: 20px; color: gray;">
+          <p>No contacts found matching "{{ searchTerm }}".</p>
+        </div>
+      }
+    </ion-list>
+  } 
+  
+  @if (searchTerm.length === 0) {
+    
+    <ion-list lines="full">
+      <ion-list-header>
+        <ion-label>
+          <h2 style="font-weight: bold; font-size: 1.1em;">Recent Calls</h2>
+        </ion-label>
+      </ion-list-header>
+
+      @for (call of recentCalls; track call.name) {
+        <ion-item detail="false"> 
+          <ion-avatar slot="start">
+            <img alt="{{ call.name }}" src="https://ionicframework.com/docs/img/demos/avatar.svg" />
+          </ion-avatar>
+          
+          <ion-label>
+            <h3><b>{{ call.name }}</b></h3>
+            <p class="ion-text-wrap">
+              <ion-icon 
+                [name]="call.icon" 
+                [color]="call.type === 'missed' ? 'danger' : 'medium'" 
+                style="font-size: 14px; margin-right: 5px;"
+              ></ion-icon>
+              <span [style.color]="call.type === 'missed' ? 'var(--ion-color-danger)' : 'gray'">
+                {{ call.lastCall }}
+              </span>
+            </p>
+          </ion-label>
+          
+          <ion-note slot="end" style="font-size: 11px; color: gray; margin-right: 15px;">
+            {{ call.time }}
+          </ion-note>
+          
+          <ion-icon slot="end" name="call" color="tertiary" style="color: var(--ion-color-tertiary);"></ion-icon>
+        </ion-item>
+      }
+    </ion-list>
+
+    <ion-list lines="none">
+      <ion-list-header>
+        <ion-label>
+          <h2 style="font-weight: bold; font-size: 1.1em;">Contacts</h2>
+        </ion-label>
+      </ion-list-header>
+
+      @for (contact of allContacts; track contact.name) {
+        <ion-item detail="false"> 
+          <ion-avatar slot="start">
+            <img alt="{{ contact.name }}" src="https://ionicframework.com/docs/img/demos/avatar.svg" />
+          </ion-avatar>
+          <ion-label>
+            <h3><b>{{ contact.name }}</b></h3>
+            <p class="ion-text-wrap">Mobile</p>
+          </ion-label>
+          <ion-icon slot="end" name="call" color="tertiary"></ion-icon>
+        </ion-item>
+      }
+    </ion-list>
+  }
+  
+  <ion-fab slot="fixed" vertical="bottom" horizontal="end">
+    <ion-fab-button color="tertiary">
+      <ion-icon name="keypad"></ion-icon>
+    </ion-fab-button>
+  </ion-fab>
+
+</ion-content>

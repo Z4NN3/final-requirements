@@ -1,0 +1,7 @@
+{
+  "name": "rakutenViber",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "angular-standalone"
+}

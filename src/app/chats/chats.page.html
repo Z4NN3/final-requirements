@@ -1,0 +1,62 @@
+<ion-header [translucent]="true">
+  <ion-toolbar color="tertiary">
+    <ion-title>
+      <b>Rakuten Viber</b>
+    </ion-title>
+    <ion-buttons slot="end">
+      <ion-button>
+        <ion-icon slot="icon-only" name="search"></ion-icon>
+      </ion-button>
+      <ion-button>
+        <ion-icon slot="icon-only" name="camera"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  
+  <ion-list lines="none">
+    
+    <ion-item button [routerLink]="['/chat/suzanne']" detail="false">
+      <ion-avatar slot="start">
+        <img alt="Suzanne" src="https://ionicframework.com/docs/img/demos/avatar.svg" />
+      </ion-avatar>
+      <ion-label>
+        <h3><b>Suzanne Marie Bartolome</b></h3>
+        <p>Awts gege</p>
+      </ion-label>
+      <ion-note slot="end" style="font-size: 11px; color: gray">8:15 PM</ion-note>
+    </ion-item>
+
+    <ion-item button [routerLink]="['/chat/monica']" detail="false">
+      <ion-avatar slot="start">
+        <img alt="Monica" src="https://ionicframework.com/docs/img/demos/avatar.svg" />
+      </ion-avatar>
+      <ion-label>
+        <h3><b>Monica Paula Pacinos</b></h3>
+        <p>Di te, gawa sya ng BSIT</p>
+      </ion-label>
+      <ion-note slot="end" style="font-size: 11px; color: gray">TUE AT 11:03 AM</ion-note>
+    </ion-item>
+
+    <ion-item button [routerLink]="['/chat/aldrin']" detail="false">
+      <ion-avatar slot="start">
+        <img alt="Aldrin" src="https://ionicframework.com/docs/img/demos/avatar.svg" />
+      </ion-avatar>
+      <ion-label>
+        <h3><b>Aldrin Tadeo</b></h3>
+        <p>kinilaw na pusit*</p>
+      </ion-label>
+      <ion-note slot="end" style="font-size: 11px; color: gray">MON AT 6:47 PM</ion-note>
+    </ion-item>
+
+  </ion-list>
+
+  <ion-fab vertical="bottom" horizontal="end" slot="fixed" style="margin-bottom: 10px; margin-right: 5px;">
+    <ion-fab-button color="tertiary">
+      <ion-icon name="chatbox-ellipses"></ion-icon>
+    </ion-fab-button>
+  </ion-fab>
+
+</ion-content>

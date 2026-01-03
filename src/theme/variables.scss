@@ -1,0 +1,37 @@
+// For information on how to create your own theme, please refer to:
+// https://ionicframework.com/docs/theming/
+
+:root {
+
+  --ion-color-tertiary: #7d55c7;
+
+  --ion-background-color: #ffffff;
+  --ion-text-color: #000000;
+
+  --chat-bg: #f0f0f0;          
+  --bubble-in: #ffffff;        
+  --bubble-in-border: #dddddd; 
+  --bubble-out: #7d55c7;       
+  
+  --menu-icon-color: #666666;  
+
+}
+
+body.dark {
+  
+  --ion-background-color: #000000;
+  --ion-text-color: #ffffff;
+
+  --ion-toolbar-background: #121212;
+  --ion-color-tertiary: #1f1f1f;
+
+  --chat-bg: #000000;     
+  --bubble-in: #1f1f1f;  
+  --bubble-in-border: #333333;
+  --bubble-out: #4a3475;
+
+  --menu-icon-color: #cfcfcf; 
+
+  --ion-item-background: #121212;
+
+}

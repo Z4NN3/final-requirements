@@ -1,0 +1,64 @@
+<ion-header [translucent]="true">
+  <ion-toolbar color="tertiary">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/tabs/chats"></ion-back-button>
+    </ion-buttons>
+
+    <ion-title>
+      <div style="font-size: 1.1em;"><b>{{ contactName }}</b></div>
+      <div style="font-size: 0.8em; color: rgba(255, 255, 255, 0.7);">Online</div>
+    </ion-title>
+
+    <ion-buttons slot="end">
+      <ion-button>
+        <ion-icon slot="icon-only" name="videocam"></ion-icon>
+      </ion-button>
+      <ion-button>
+        <ion-icon slot="icon-only" name="ellipsis-vertical"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="chat-background">
+  <div class="message-container">
+    @for (msg of messages; track msg.timestamp) {
+      <div 
+        class="chat-bubble"
+        [class.my-message]="msg.sender === 'me'" 
+        [class.other-message]="msg.sender === 'other'">
+        <div class="message-content">{{ msg.content }}</div>
+        <div class="message-time">{{ msg.timestamp }}</div>
+      </div>
+    } @empty {
+      <p style="text-align: center; color: gray;">Start a new conversation.</p>
+    }
+  </div>
+</ion-content>
+
+<ion-footer>
+  <ion-toolbar>
+
+    <ion-buttons slot="start">
+      <ion-button fill="clear" color="medium">
+        <ion-icon slot="icon-only" name="add-circle-outline"></ion-icon>
+      </ion-button>
+      
+      <ion-button fill="clear" color="medium">
+        <ion-icon slot="icon-only" name="camera-outline"></ion-icon>
+      </ion-button>
+      
+      <ion-button fill="clear" color="medium">
+        <ion-icon slot="icon-only" name="happy-outline"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+    
+    <ion-input [(ngModel)]="newMessageReply" (keydown.enter)="sendMessage()" placeholder="Type a message..." clear-input="true" style="margin: 0 10px;"></ion-input>
+    
+    <ion-buttons slot="end">
+      <ion-button color="tertiary" (click)="sendMessage()" [disabled]="!newMessageReply">
+        <ion-icon slot="icon-only" name="send"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-footer>

@@ -1,0 +1,50 @@
+ion-content.chat-background {
+    --background: var(--chat-bg); 
+}
+
+.message-container {
+    padding: 10px;
+}
+
+.chat-bubble {
+    display: flex;
+    max-width: 80%;
+    margin-bottom: 8px;
+    padding: 8px 12px;
+    border-radius: 18px;
+    position: relative;
+    font-size: 15px;
+    line-height: 1.4;
+
+    .message-content {
+        margin-right: 40px; 
+    }
+
+    .message-time {
+        position: absolute;
+        bottom: 5px;
+        right: 12px;
+        font-size: 10px;
+        color: var(--ion-text-color-step-400, #999);
+    }
+}
+
+.my-message {
+    margin-left: auto;
+    background-color: var(--bubble-out);
+    color: white; 
+    border-bottom-right-radius: 4px;
+
+    .message-time {
+        color: rgba(255, 255, 255, 0.7);
+        right: 8px; 
+    }
+}
+
+.other-message {
+    margin-right: auto;
+    background-color: var(--bubble-in);
+    color: var(--ion-text-color);
+    border: 1px solid var(--bubble-in-border);
+    border-bottom-left-radius: 4px;
+}
